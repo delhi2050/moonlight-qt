@@ -378,7 +378,9 @@ ApplicationWindow {
 
                 Component.onCompleted: {
                     AutoUpdateChecker.onUpdateAvailable.connect(updateAvailable)
-                    AutoUpdateChecker.start()
+                    if (StreamingPreferences.checkForUpdates) {
+                        AutoUpdateChecker.start()
+                    }
                 }
 
                 Keys.onDownPressed: {
