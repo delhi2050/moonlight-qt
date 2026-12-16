@@ -135,6 +135,7 @@ public:
     Q_PROPERTY(bool framePacing MEMBER framePacing NOTIFY framePacingChanged)
     Q_PROPERTY(bool connectionWarnings MEMBER connectionWarnings NOTIFY connectionWarningsChanged)
     Q_PROPERTY(bool configurationWarnings MEMBER configurationWarnings NOTIFY configurationWarningsChanged)
+    Q_PROPERTY(bool checkForUpdates MEMBER checkForUpdates NOTIFY checkForUpdatesChanged)
     Q_PROPERTY(bool richPresence MEMBER richPresence NOTIFY richPresenceChanged)
     Q_PROPERTY(bool gamepadMouse MEMBER gamepadMouse NOTIFY gamepadMouseChanged)
     Q_PROPERTY(bool detectNetworkBlocking MEMBER detectNetworkBlocking NOTIFY detectNetworkBlockingChanged)
@@ -177,6 +178,7 @@ public:
     bool framePacing;
     bool connectionWarnings;
     bool configurationWarnings;
+    bool checkForUpdates;
     bool richPresence;
     bool gamepadMouse;
     bool detectNetworkBlocking;
@@ -224,6 +226,7 @@ signals:
     void framePacingChanged();
     void connectionWarningsChanged();
     void configurationWarningsChanged();
+    void checkForUpdatesChanged();
     void richPresenceChanged();
     void gamepadMouseChanged();
     void detectNetworkBlockingChanged();
