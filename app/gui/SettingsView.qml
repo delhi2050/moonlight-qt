@@ -5,6 +5,7 @@ import QtQuick.Window 2.2
 
 import StreamingPreferences 1.0
 import ComputerManager 1.0
+import AutoUpdateChecker 1.0
 import SdlGamepadKeyNavigation 1.0
 import SystemProperties 1.0
 
@@ -1271,6 +1272,23 @@ Flickable {
                     onCheckedChanged: {
                         StreamingPreferences.configurationWarnings = checked
                     }
+                }
+
+                CheckBox {
+                    id: checkForUpdates
+                    width: parent.width
+                    visible: AutoUpdateChecker.supported
+                    text: qsTr("Check for updates on startup")
+                    font.pointSize: 12
+                    checked: StreamingPreferences.checkForUpdates
+                    onCheckedChanged: {
+                        StreamingPreferences.checkForUpdates = checked
+                    }
+
+                    ToolTip.delay: 1000
+                    ToolTip.timeout: 5000
+                    ToolTip.visible: hovered
+                    ToolTip.text: qsTr("When enabled, Moonlight checks for updates once when it starts.")
                 }
 
                 CheckBox {
