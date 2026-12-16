@@ -10,7 +10,10 @@ class AutoUpdateChecker : public QObject
 public:
     explicit AutoUpdateChecker(QObject *parent = nullptr);
 
+    Q_PROPERTY(bool supported READ isSupported CONSTANT)
+
     Q_INVOKABLE void start();
+    bool isSupported() const;
 
 signals:
     void onUpdateAvailable(QString newVersion, QString url);
