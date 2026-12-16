@@ -1,0 +1,49 @@
+---
+name: Build - Windows x64 Portable
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v5
+        with:
+          submodules: 'recursive'
+          fetch-depth: 1
+
+      - name: Download dependencies
+        run: powershell ./setup-deps.ps1
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          cache: true
+          set-env: false
+          add-tools-to-path: false
+          tools: tools_qtcreator_gui
+          version: 6.12.1
+          aqtsource: 'git+https://github.com/miurahr/aqtinstall.git@073e34d7c2ab4ae6961ed7cca690b3abd5ba5a7e'
+
+      # Do not set CI_VERSION: build-arch.bat uses it to disable portable mode.
+      - name: Build Windows x64 portable package
+        shell: cmd
+        run: |
+          set "PATH=%QT_PATH%;%PATH%"
+          scripts\build-arch.bat Release x64
+        env:
+          QT_PATH: ${{ runner.workspace }}\Qt\6.12.1\msvc2022_64\bin
+
+      - name: Upload Windows x64 portable package
+        uses: actions/upload-artifact@v6
+        with:
+          name: Moonlight-Windows-x64-portable
+          path: build/installer-x64-release/MoonlightPortable-x64-*.zip
+          compression-level: 0
+          if-no-files-found: error
